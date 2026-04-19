@@ -1,0 +1,33 @@
+{
+  "arrays": {
+    "block_ids": [
+      575061
+    ],
+    "counts": [
+      575061,
+      29
+    ],
+    "seq_mask": [
+      575061,
+      256
+    ],
+    "seq_tokens": [
+      575061,
+      256
+    ],
+    "time_feats": [
+      575061,
+      6
+    ],
+    "y": [
+      575061
+    ]
+  },
+  "cfg_hash": "f8facb0fba977d4d",
+  "max_len": 256,
+  "num_rows": 575061,
+  "paths": {
+    "cache_npz": "/home/khimanshu_iitp/HDFS/outputs/processed/cache_mm_hdfs.npz",
+    "counts_scaler": "/home/khimanshu_iitp/HDFS/outputs/checkpoints/counts_scaler.joblib"
+  }
+}

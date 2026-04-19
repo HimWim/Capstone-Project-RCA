@@ -1,0 +1,6 @@
+preprocessed
+preprocessed/*
+preprocessed/**/*
+
+HDFS.log
+README.md
