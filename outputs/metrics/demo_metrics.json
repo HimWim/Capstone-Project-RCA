@@ -1,0 +1,7 @@
+{
+  "cases": 1,
+  "component_top1_accuracy": 1.0,
+  "component_top3_accuracy": 1.0,
+  "reason_accuracy": 1.0,
+  "diagnosis_completeness": 1.0
+}

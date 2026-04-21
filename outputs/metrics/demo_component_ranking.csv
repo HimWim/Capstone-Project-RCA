@@ -1,0 +1,6 @@
+component,log_score,metric_score,trace_score,final_score
+payment,1.0,1.0,1.0,1.0
+gateway,0.2105,0.3327,0.3333,0.2901
+frontend,0.1579,0.1578,0.0,0.1184
+checkout,0.0526,0.1118,0.0854,0.0845
+orders,0.0526,0.0658,0.0,0.0448

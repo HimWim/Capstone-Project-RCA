@@ -1,0 +1,1060 @@
+[
+  {
+    "case_id": "0001_task_6",
+    "prediction": {
+      "root_cause_component": "Redis02",
+      "root_cause_reason": "high memory usage",
+      "root_cause_occurrence_datetime": "2021-03-04 18:00:00"
+    },
+    "ranked_components": [
+      {
+        "component": "Redis02",
+        "log_score": 0.0,
+        "metric_score": 0.0,
+        "trace_score": 0.0,
+        "final_score": 0.1,
+        "knowledge_score": 0.1,
+        "knowledge_reason": "high memory usage"
+      },
+      {
+        "component": "IG01",
+        "log_score": 0.0,
+        "metric_score": NaN,
+        "trace_score": 0.0,
+        "final_score": NaN,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      },
+      {
+        "component": "IG02",
+        "log_score": 0.0,
+        "metric_score": NaN,
+        "trace_score": 0.0,
+        "final_score": NaN,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      },
+      {
+        "component": "MG01",
+        "log_score": 0.0,
+        "metric_score": NaN,
+        "trace_score": 0.0,
+        "final_score": NaN,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      },
+      {
+        "component": "MG02",
+        "log_score": 0.0,
+        "metric_score": NaN,
+        "trace_score": 0.0,
+        "final_score": NaN,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      }
+    ],
+    "supporting_evidence": [
+      {
+        "modality": "metrics",
+        "timestamp": "2021-03-04 18:10:00",
+        "component": "Redis02",
+        "detail": "redis-Redis_6379_Redis  (blocked_clients)"
+      },
+      {
+        "modality": "metrics",
+        "timestamp": "2021-03-04 18:10:00",
+        "component": "Redis02",
+        "detail": "redis-Redis_6379_Redis  (aof_rewrite_scheduled)"
+      },
+      {
+        "modality": "metrics",
+        "timestamp": "2021-03-04 18:10:00",
+        "component": "Redis02",
+        "detail": "redis-Redis_6379_Redis  (aof_rewrite_in_progress)"
+      },
+      {
+        "modality": "metrics",
+        "timestamp": "2021-03-04 18:10:00",
+        "component": "Redis02",
+        "detail": "redis-Redis_6379_Redis  (aof_enabled)"
+      },
+      {
+        "modality": "metrics",
+        "timestamp": "2021-03-04 18:10:00",
+        "component": "Redis02",
+        "detail": "OSLinux-OSLinux_ZABBIX_Host_Uptime"
+      }
+    ],
+    "similar_cases": [
+      {
+        "case_id": "record-1",
+        "case_text": "Redis02 high memory usage 2021-03-04 18:09:00",
+        "root_cause_component": "Redis02",
+        "root_cause_reason": "high memory usage",
+        "similarity": 0.3751337227782219
+      },
+      {
+        "case_id": "record-84",
+        "case_text": "IG01 high CPU usage 2021-03-10 00:19:00",
+        "root_cause_component": "IG01",
+        "root_cause_reason": "high CPU usage",
+        "similarity": 0.23530092725767485
+      },
+      {
+        "case_id": "record-69",
+        "case_text": "Redis02 high CPU usage 2021-03-04 20:14:00",
+        "root_cause_component": "Redis02",
+        "root_cause_reason": "high CPU usage",
+        "similarity": 0.2071306587712361
+      }
+    ],
+    "diagnosis_summary": "The most likely root cause component is Redis02. The detected reason is high memory usage. This conclusion is supported by 5 telemetry evidence items selected from the filtered incident window.",
+    "recommended_action": "Inspect Redis02 memory usage, OOM events, container limits, and recent deployment changes."
+  },
+  {
+    "case_id": "0002_task_6",
+    "prediction": {
+      "root_cause_component": "Tomcat03",
+      "root_cause_reason": "high memory usage",
+      "root_cause_occurrence_datetime": "2021-03-06 06:00:00"
+    },
+    "ranked_components": [
+      {
+        "component": "Tomcat03",
+        "log_score": 1.0,
+        "metric_score": 0.0,
+        "trace_score": 0.0,
+        "final_score": 0.35,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      },
+      {
+        "component": "Tomcat01",
+        "log_score": 0.0,
+        "metric_score": 0.0,
+        "trace_score": 0.0,
+        "final_score": 0.0476,
+        "knowledge_score": 0.0476,
+        "knowledge_reason": "high memory usage"
+      },
+      {
+        "component": "ServiceTest1",
+        "log_score": 0.0,
+        "metric_score": 0.0,
+        "trace_score": 0.0,
+        "final_score": 0.0,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      },
+      {
+        "component": "ServiceTest10",
+        "log_score": 0.0,
+        "metric_score": 0.0,
+        "trace_score": 0.0,
+        "final_score": 0.0,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      },
+      {
+        "component": "ServiceTest11",
+        "log_score": 0.0,
+        "metric_score": 0.0,
+        "trace_score": 0.0,
+        "final_score": 0.0,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      }
+    ],
+    "supporting_evidence": [
+      {
+        "modality": "logs",
+        "timestamp": "2021-03-06 06:18:51",
+        "component": "Tomcat03",
+        "detail": "IG02 POST /UOCP/base/ServiceTest4.json HTTP/1.1 200 140 - k6/0.29.0 (api_url 215 0.215"
+      },
+      {
+        "modality": "logs",
+        "timestamp": "2021-03-06 06:19:02",
+        "component": "Tomcat03",
+        "detail": "IG01 POST /UOCP/person/ServiceTest1.json HTTP/1.1 200 93 - k6/0.29.0 (api_url 14 0.014"
+      },
+      {
+        "modality": "logs",
+        "timestamp": "2021-03-06 06:19:02",
+        "component": "Tomcat03",
+        "detail": "IG02 POST /UOCP/base/ServiceTest7.json HTTP/1.1 200 1403 - k6/0.29.0 (api_url 33 0.033"
+      },
+      {
+        "modality": "logs",
+        "timestamp": "2021-03-06 06:19:03",
+        "component": "Tomcat03",
+        "detail": "IG02 POST /UOCP/person/ServiceTest1.json HTTP/1.1 200 93 - k6/0.29.0 (api_url 20 0.020"
+      },
+      {
+        "modality": "logs",
+        "timestamp": "2021-03-06 06:19:03",
+        "component": "Tomcat03",
+        "detail": "IG01 POST /UOCP/base/ServiceTest11.json HTTP/1.1 200 118 - k6/0.29.0 (api_url 247 0.247"
+      }
+    ],
+    "similar_cases": [
+      {
+        "case_id": "record-2",
+        "case_text": "Tomcat01 high memory usage 2021-03-06 06:20:00",
+        "root_cause_component": "Tomcat01",
+        "root_cause_reason": "high memory usage",
+        "similarity": 0.4942154172618436
+      },
+      {
+        "case_id": "record-5",
+        "case_text": "Tomcat03 network latency 2021-03-06 14:46:00",
+        "root_cause_component": "Tomcat03",
+        "root_cause_reason": "network latency",
+        "similarity": 0.31781307453120106
+      },
+      {
+        "case_id": "record-71",
+        "case_text": "IG01 high CPU usage 2021-03-06 03:36:00",
+        "root_cause_component": "IG01",
+        "root_cause_reason": "high CPU usage",
+        "similarity": 0.31315900977105243
+      }
+    ],
+    "diagnosis_summary": "The most likely root cause component is Tomcat03. The detected reason is high memory usage. This conclusion is supported by 5 telemetry evidence items selected from the filtered incident window.",
+    "recommended_action": "Inspect Tomcat03 memory usage, OOM events, container limits, and recent deployment changes."
+  },
+  {
+    "case_id": "0004_task_6",
+    "prediction": {
+      "root_cause_component": "dockerA2",
+      "root_cause_reason": "network latency",
+      "root_cause_occurrence_datetime": "2021-03-06 00:30:00"
+    },
+    "ranked_components": [
+      {
+        "component": "dockerA2",
+        "log_score": 0.0,
+        "metric_score": 0.0,
+        "trace_score": 0.6873,
+        "final_score": 0.1718,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      },
+      {
+        "component": "dockerB2",
+        "log_score": 0.0,
+        "metric_score": 0.0,
+        "trace_score": 0.5149,
+        "final_score": 0.1287,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      },
+      {
+        "component": "Tomcat04",
+        "log_score": 0.0,
+        "metric_score": 0.0,
+        "trace_score": 0.0,
+        "final_score": 0.0417,
+        "knowledge_score": 0.0417,
+        "knowledge_reason": "network latency"
+      },
+      {
+        "component": "IG01",
+        "log_score": 0.0,
+        "metric_score": NaN,
+        "trace_score": 0.5463,
+        "final_score": NaN,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      },
+      {
+        "component": "IG02",
+        "log_score": 0.0,
+        "metric_score": NaN,
+        "trace_score": 0.4703,
+        "final_score": NaN,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      }
+    ],
+    "supporting_evidence": [
+      {
+        "modality": "traces",
+        "timestamp": "2021-03-06 00:04:11.568000",
+        "component": "dockerA2",
+        "detail": "ok"
+      },
+      {
+        "modality": "traces",
+        "timestamp": "2021-03-06 00:04:11.575000",
+        "component": "dockerA2",
+        "detail": "ok"
+      },
+      {
+        "modality": "traces",
+        "timestamp": "2021-03-06 00:04:11.566000",
+        "component": "dockerA2",
+        "detail": "ok"
+      },
+      {
+        "modality": "traces",
+        "timestamp": "2021-03-06 00:04:11.573000",
+        "component": "dockerA2",
+        "detail": "ok"
+      },
+      {
+        "modality": "traces",
+        "timestamp": "2021-03-06 00:04:11.574000",
+        "component": "dockerA2",
+        "detail": "ok"
+      }
+    ],
+    "similar_cases": [
+      {
+        "case_id": "record-4",
+        "case_text": "Tomcat04 network latency 2021-03-06 00:53:00",
+        "root_cause_component": "Tomcat04",
+        "root_cause_reason": "network latency",
+        "similarity": 0.4591478936793551
+      },
+      {
+        "case_id": "record-99",
+        "case_text": "MG01 network latency 2021-03-24 15:06:00",
+        "root_cause_component": "MG01",
+        "root_cause_reason": "network latency",
+        "similarity": 0.3291507011817211
+      },
+      {
+        "case_id": "record-2",
+        "case_text": "Tomcat01 high memory usage 2021-03-06 06:20:00",
+        "root_cause_component": "Tomcat01",
+        "root_cause_reason": "high memory usage",
+        "similarity": 0.3114038716247248
+      }
+    ],
+    "diagnosis_summary": "The most likely root cause component is dockerA2. The detected reason is network latency. This conclusion is supported by 5 telemetry evidence items selected from the filtered incident window.",
+    "recommended_action": "Inspect dockerA2 for slow dependencies, thread saturation, retry storms, and timeout settings."
+  },
+  {
+    "case_id": "0006_task_7",
+    "prediction": {
+      "root_cause_component": "apache02",
+      "root_cause_reason": "network packet loss",
+      "root_cause_occurrence_datetime": "2021-03-06 18:52:00"
+    },
+    "ranked_components": [
+      {
+        "component": "apache02",
+        "log_score": 0.0,
+        "metric_score": 0.0,
+        "trace_score": 0.0,
+        "final_score": 1.0,
+        "knowledge_score": 1.0,
+        "knowledge_reason": "network packet loss"
+      },
+      {
+        "component": "ServiceTest7",
+        "log_score": 0.0,
+        "metric_score": 1.0,
+        "trace_score": 0.0,
+        "final_score": 0.4,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      },
+      {
+        "component": "ServiceTest5",
+        "log_score": 0.0,
+        "metric_score": 0.9384,
+        "trace_score": 0.0,
+        "final_score": 0.3754,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      },
+      {
+        "component": "ServiceTest8",
+        "log_score": 0.0,
+        "metric_score": 0.9245,
+        "trace_score": 0.0,
+        "final_score": 0.3698,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      },
+      {
+        "component": "ServiceTest4",
+        "log_score": 0.0,
+        "metric_score": 0.9199,
+        "trace_score": 0.0,
+        "final_score": 0.368,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      }
+    ],
+    "supporting_evidence": [],
+    "similar_cases": [
+      {
+        "case_id": "record-6",
+        "case_text": "apache02 network packet loss 2021-03-06 18:52:00",
+        "root_cause_component": "apache02",
+        "root_cause_reason": "network packet loss",
+        "similarity": 0.49417491497217403
+      },
+      {
+        "case_id": "record-7",
+        "case_text": "Tomcat01 network latency 2021-03-06 23:18:00",
+        "root_cause_component": "Tomcat01",
+        "root_cause_reason": "network latency",
+        "similarity": 0.3536805253894078
+      },
+      {
+        "case_id": "record-2",
+        "case_text": "Tomcat01 high memory usage 2021-03-06 06:20:00",
+        "root_cause_component": "Tomcat01",
+        "root_cause_reason": "high memory usage",
+        "similarity": 0.28248665840298265
+      }
+    ],
+    "diagnosis_summary": "The most likely root cause component is apache02. The detected reason is network packet loss. This conclusion is supported by 0 telemetry evidence items selected from the filtered incident window.",
+    "recommended_action": "Inspect apache02 network paths, DNS/service discovery, firewall rules, and upstream availability."
+  },
+  {
+    "case_id": "0008_task_7",
+    "prediction": {
+      "root_cause_component": "MG01",
+      "root_cause_reason": "network latency",
+      "root_cause_occurrence_datetime": "2021-03-06 23:36:00"
+    },
+    "ranked_components": [
+      {
+        "component": "MG01",
+        "log_score": 0.0,
+        "metric_score": 0.0,
+        "trace_score": 0.0,
+        "final_score": 1.0,
+        "knowledge_score": 1.0,
+        "knowledge_reason": "network latency"
+      },
+      {
+        "component": "ServiceTest10",
+        "log_score": 0.0,
+        "metric_score": 1.0,
+        "trace_score": 0.0,
+        "final_score": 0.4,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      },
+      {
+        "component": "ServiceTest9",
+        "log_score": 0.0,
+        "metric_score": 0.9833,
+        "trace_score": 0.0,
+        "final_score": 0.3933,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      },
+      {
+        "component": "ServiceTest2",
+        "log_score": 0.0,
+        "metric_score": 0.9584,
+        "trace_score": 0.0,
+        "final_score": 0.3834,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      },
+      {
+        "component": "ServiceTest8",
+        "log_score": 0.0,
+        "metric_score": 0.9393,
+        "trace_score": 0.0,
+        "final_score": 0.3757,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      }
+    ],
+    "supporting_evidence": [
+      {
+        "modality": "traces",
+        "timestamp": "2021-03-07 00:04:17.982000",
+        "component": "MG01",
+        "detail": "ok"
+      },
+      {
+        "modality": "traces",
+        "timestamp": "2021-03-07 00:04:17.982000",
+        "component": "MG01",
+        "detail": "ok"
+      },
+      {
+        "modality": "traces",
+        "timestamp": "2021-03-07 00:04:18.103000",
+        "component": "MG01",
+        "detail": "ok"
+      },
+      {
+        "modality": "traces",
+        "timestamp": "2021-03-07 00:04:18.103000",
+        "component": "MG01",
+        "detail": "ok"
+      },
+      {
+        "modality": "traces",
+        "timestamp": "2021-03-07 00:04:19.033000",
+        "component": "MG01",
+        "detail": "ok"
+      }
+    ],
+    "similar_cases": [
+      {
+        "case_id": "record-9",
+        "case_text": "MG02 network packet loss 2021-03-07 00:32:00",
+        "root_cause_component": "MG02",
+        "root_cause_reason": "network packet loss",
+        "similarity": 0.33038260398554187
+      },
+      {
+        "case_id": "record-7",
+        "case_text": "Tomcat01 network latency 2021-03-06 23:18:00",
+        "root_cause_component": "Tomcat01",
+        "root_cause_reason": "network latency",
+        "similarity": 0.3287671683321075
+      },
+      {
+        "case_id": "record-8",
+        "case_text": "MG01 network latency 2021-03-06 23:36:00",
+        "root_cause_component": "MG01",
+        "root_cause_reason": "network latency",
+        "similarity": 0.30044053261740494
+      }
+    ],
+    "diagnosis_summary": "The most likely root cause component is MG01. The detected reason is network latency. This conclusion is supported by 5 telemetry evidence items selected from the filtered incident window.",
+    "recommended_action": "Inspect MG01 for slow dependencies, thread saturation, retry storms, and timeout settings."
+  },
+  {
+    "case_id": "0009_task_6",
+    "prediction": {
+      "root_cause_component": "MG02",
+      "root_cause_reason": "network packet loss",
+      "root_cause_occurrence_datetime": "2021-03-07 00:30:00"
+    },
+    "ranked_components": [
+      {
+        "component": "MG02",
+        "log_score": 0.0,
+        "metric_score": 0.0,
+        "trace_score": 0.7724,
+        "final_score": 0.5264,
+        "knowledge_score": 0.3333,
+        "knowledge_reason": "network packet loss"
+      },
+      {
+        "component": "apache02",
+        "log_score": 1.0,
+        "metric_score": 0.0,
+        "trace_score": 0.0,
+        "final_score": 0.35,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      },
+      {
+        "component": "Tomcat04",
+        "log_score": 0.0,
+        "metric_score": 0.0,
+        "trace_score": 1.0,
+        "final_score": 0.25,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      },
+      {
+        "component": "Tomcat02",
+        "log_score": 0.0,
+        "metric_score": 0.0,
+        "trace_score": 0.7594,
+        "final_score": 0.1899,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      },
+      {
+        "component": "dockerA2",
+        "log_score": 0.0,
+        "metric_score": 0.0,
+        "trace_score": 0.6868,
+        "final_score": 0.1717,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      }
+    ],
+    "supporting_evidence": [
+      {
+        "modality": "traces",
+        "timestamp": "2021-03-07 00:04:18.460000",
+        "component": "MG02",
+        "detail": "ok"
+      },
+      {
+        "modality": "traces",
+        "timestamp": "2021-03-07 00:04:18.460000",
+        "component": "MG02",
+        "detail": "ok"
+      },
+      {
+        "modality": "traces",
+        "timestamp": "2021-03-07 00:04:18.645000",
+        "component": "MG02",
+        "detail": "ok"
+      },
+      {
+        "modality": "traces",
+        "timestamp": "2021-03-07 00:04:18.645000",
+        "component": "MG02",
+        "detail": "ok"
+      },
+      {
+        "modality": "traces",
+        "timestamp": "2021-03-07 00:04:18.665000",
+        "component": "MG02",
+        "detail": "ok"
+      }
+    ],
+    "similar_cases": [
+      {
+        "case_id": "record-9",
+        "case_text": "MG02 network packet loss 2021-03-07 00:32:00",
+        "root_cause_component": "MG02",
+        "root_cause_reason": "network packet loss",
+        "similarity": 0.41108125567859943
+      },
+      {
+        "case_id": "record-103",
+        "case_text": "MG02 network latency 2021-03-25 00:07:00",
+        "root_cause_component": "MG02",
+        "root_cause_reason": "network latency",
+        "similarity": 0.3473808624294939
+      },
+      {
+        "case_id": "record-12",
+        "case_text": "Tomcat04 network packet loss 2021-03-07 16:29:00",
+        "root_cause_component": "Tomcat04",
+        "root_cause_reason": "network packet loss",
+        "similarity": 0.32189010263703494
+      }
+    ],
+    "diagnosis_summary": "The most likely root cause component is MG02. The detected reason is network packet loss. This conclusion is supported by 5 telemetry evidence items selected from the filtered incident window.",
+    "recommended_action": "Inspect MG02 network paths, DNS/service discovery, firewall rules, and upstream availability."
+  },
+  {
+    "case_id": "0017_task_6",
+    "prediction": {
+      "root_cause_component": "Tomcat01",
+      "root_cause_reason": "network latency",
+      "root_cause_occurrence_datetime": "2021-03-09 11:00:00"
+    },
+    "ranked_components": [
+      {
+        "component": "Tomcat01",
+        "log_score": 0.0,
+        "metric_score": 0.0,
+        "trace_score": 0.0,
+        "final_score": 0.0476,
+        "knowledge_score": 0.0476,
+        "knowledge_reason": "network latency"
+      },
+      {
+        "component": "IG01",
+        "log_score": 0.0,
+        "metric_score": NaN,
+        "trace_score": 0.0,
+        "final_score": NaN,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      },
+      {
+        "component": "IG02",
+        "log_score": 0.0,
+        "metric_score": NaN,
+        "trace_score": 0.0,
+        "final_score": NaN,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      },
+      {
+        "component": "MG01",
+        "log_score": 0.0,
+        "metric_score": NaN,
+        "trace_score": 0.0,
+        "final_score": NaN,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      },
+      {
+        "component": "MG02",
+        "log_score": 0.0,
+        "metric_score": NaN,
+        "trace_score": 0.0,
+        "final_score": NaN,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      }
+    ],
+    "supporting_evidence": [
+      {
+        "modality": "metrics",
+        "timestamp": "2021-03-09 11:11:00",
+        "component": "Tomcat01",
+        "detail": "Tomcat-Threads_7441-\"http-nio-8003\"_CurrentThreadCountThreadInfo"
+      },
+      {
+        "modality": "metrics",
+        "timestamp": "2021-03-09 11:12:00",
+        "component": "Tomcat01",
+        "detail": "OSLinux-OSLinux_LOCALDISK_LOCALDISK-sda_DSKWTps"
+      },
+      {
+        "modality": "metrics",
+        "timestamp": "2021-03-09 11:12:00",
+        "component": "Tomcat01",
+        "detail": "Tomcat-Sessions_7441--_SESSIONActiveCounter"
+      },
+      {
+        "modality": "metrics",
+        "timestamp": "2021-03-09 11:12:00",
+        "component": "Tomcat01",
+        "detail": "Tomcat-Sessions_7441--_SESSIONKeepaliveCounter"
+      },
+      {
+        "modality": "metrics",
+        "timestamp": "2021-03-09 11:12:00",
+        "component": "Tomcat01",
+        "detail": "Tomcat-Sessions_7441--_SESSIONRejectedSessions"
+      }
+    ],
+    "similar_cases": [
+      {
+        "case_id": "record-17",
+        "case_text": "Tomcat01 network latency 2021-03-09 11:20:00",
+        "root_cause_component": "Tomcat01",
+        "root_cause_reason": "network latency",
+        "similarity": 0.4953982445725207
+      },
+      {
+        "case_id": "record-58",
+        "case_text": "IG02 high disk space usage 2021-03-09 05:11:00",
+        "root_cause_component": "IG02",
+        "root_cause_reason": "high disk space usage",
+        "similarity": 0.39098381183270087
+      },
+      {
+        "case_id": "record-75",
+        "case_text": "Tomcat03 high CPU usage 2021-03-07 08:11:00",
+        "root_cause_component": "Tomcat03",
+        "root_cause_reason": "high CPU usage",
+        "similarity": 0.3015103357850888
+      }
+    ],
+    "diagnosis_summary": "The most likely root cause component is Tomcat01. The detected reason is network latency. This conclusion is supported by 5 telemetry evidence items selected from the filtered incident window.",
+    "recommended_action": "Inspect Tomcat01 for slow dependencies, thread saturation, retry storms, and timeout settings."
+  },
+  {
+    "case_id": "0018_task_6",
+    "prediction": {
+      "root_cause_component": "ServiceTest4",
+      "root_cause_reason": "network packet loss",
+      "root_cause_occurrence_datetime": "2021-03-09 13:00:00"
+    },
+    "ranked_components": [
+      {
+        "component": "ServiceTest4",
+        "log_score": 0.0,
+        "metric_score": 1.0,
+        "trace_score": 0.0,
+        "final_score": 0.4,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      },
+      {
+        "component": "apache02",
+        "log_score": 1.0,
+        "metric_score": 0.0,
+        "trace_score": 0.0,
+        "final_score": 0.35,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      },
+      {
+        "component": "ServiceTest6",
+        "log_score": 0.0,
+        "metric_score": 0.8706,
+        "trace_score": 0.0,
+        "final_score": 0.3482,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      },
+      {
+        "component": "ServiceTest5",
+        "log_score": 0.0,
+        "metric_score": 0.7908,
+        "trace_score": 0.0,
+        "final_score": 0.3163,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      },
+      {
+        "component": "ServiceTest2",
+        "log_score": 0.0,
+        "metric_score": 0.7684,
+        "trace_score": 0.0,
+        "final_score": 0.3074,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      }
+    ],
+    "supporting_evidence": [
+      {
+        "modality": "metrics",
+        "timestamp": "2021-03-09 12:30:00",
+        "component": "ServiceTest4",
+        "detail": "metric"
+      },
+      {
+        "modality": "metrics",
+        "timestamp": "2021-03-09 12:31:00",
+        "component": "ServiceTest4",
+        "detail": "metric"
+      },
+      {
+        "modality": "metrics",
+        "timestamp": "2021-03-09 12:32:00",
+        "component": "ServiceTest4",
+        "detail": "metric"
+      },
+      {
+        "modality": "metrics",
+        "timestamp": "2021-03-09 12:33:00",
+        "component": "ServiceTest4",
+        "detail": "metric"
+      },
+      {
+        "modality": "metrics",
+        "timestamp": "2021-03-09 12:34:00",
+        "component": "ServiceTest4",
+        "detail": "metric"
+      }
+    ],
+    "similar_cases": [
+      {
+        "case_id": "record-18",
+        "case_text": "MG02 network packet loss 2021-03-09 13:10:00",
+        "root_cause_component": "MG02",
+        "root_cause_reason": "network packet loss",
+        "similarity": 0.3923202409938647
+      },
+      {
+        "case_id": "record-15",
+        "case_text": "apache02 network packet loss 2021-03-09 08:13:00",
+        "root_cause_component": "apache02",
+        "root_cause_reason": "network packet loss",
+        "similarity": 0.326231450646559
+      },
+      {
+        "case_id": "record-98",
+        "case_text": "Tomcat02 network latency 2021-03-24 14:30:00",
+        "root_cause_component": "Tomcat02",
+        "root_cause_reason": "network latency",
+        "similarity": 0.2504701292712054
+      }
+    ],
+    "diagnosis_summary": "The most likely root cause component is ServiceTest4. The detected reason is network packet loss. This conclusion is supported by 5 telemetry evidence items selected from the filtered incident window.",
+    "recommended_action": "Inspect ServiceTest4 network paths, DNS/service discovery, firewall rules, and upstream availability."
+  },
+  {
+    "case_id": "0023_task_7",
+    "prediction": {
+      "root_cause_component": "apache01",
+      "root_cause_reason": "network latency",
+      "root_cause_occurrence_datetime": "2021-03-09 20:25:00"
+    },
+    "ranked_components": [
+      {
+        "component": "apache01",
+        "log_score": 0.0,
+        "metric_score": 0.0,
+        "trace_score": 0.0,
+        "final_score": 1.0233,
+        "knowledge_score": 0.0233,
+        "knowledge_reason": "network latency"
+      },
+      {
+        "component": "Tomcat03",
+        "log_score": 0.0,
+        "metric_score": 0.0,
+        "trace_score": 0.0,
+        "final_score": 0.0227,
+        "knowledge_score": 0.0227,
+        "knowledge_reason": "high CPU usage"
+      },
+      {
+        "component": "ServiceTest1",
+        "log_score": 0.0,
+        "metric_score": 0.0,
+        "trace_score": 0.0,
+        "final_score": 0.0,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      },
+      {
+        "component": "ServiceTest10",
+        "log_score": 0.0,
+        "metric_score": 0.0,
+        "trace_score": 0.0,
+        "final_score": 0.0,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      },
+      {
+        "component": "ServiceTest11",
+        "log_score": 0.0,
+        "metric_score": 0.0,
+        "trace_score": 0.0,
+        "final_score": 0.0,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      }
+    ],
+    "supporting_evidence": [],
+    "similar_cases": [
+      {
+        "case_id": "record-82",
+        "case_text": "Tomcat03 high CPU usage 2021-03-09 19:42:00",
+        "root_cause_component": "Tomcat03",
+        "root_cause_reason": "high CPU usage",
+        "similarity": 0.5667777853368788
+      },
+      {
+        "case_id": "record-22",
+        "case_text": "Tomcat02 network latency 2021-03-09 19:14:00",
+        "root_cause_component": "Tomcat02",
+        "root_cause_reason": "network latency",
+        "similarity": 0.5568515905903747
+      },
+      {
+        "case_id": "record-79",
+        "case_text": "Tomcat04 high CPU usage 2021-03-09 09:57:00",
+        "root_cause_component": "Tomcat04",
+        "root_cause_reason": "high CPU usage",
+        "similarity": 0.2653658490270675
+      }
+    ],
+    "diagnosis_summary": "The most likely root cause component is apache01. The detected reason is network latency. This conclusion is supported by 0 telemetry evidence items selected from the filtered incident window.",
+    "recommended_action": "Inspect apache01 for slow dependencies, thread saturation, retry storms, and timeout settings."
+  },
+  {
+    "case_id": "0024_task_6",
+    "prediction": {
+      "root_cause_component": "ServiceTest4",
+      "root_cause_reason": "network packet loss",
+      "root_cause_occurrence_datetime": "2021-03-09 21:00:00"
+    },
+    "ranked_components": [
+      {
+        "component": "ServiceTest4",
+        "log_score": 0.0,
+        "metric_score": 1.0,
+        "trace_score": 0.0,
+        "final_score": 0.4,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      },
+      {
+        "component": "ServiceTest1",
+        "log_score": 0.0,
+        "metric_score": 0.443,
+        "trace_score": 0.0,
+        "final_score": 0.1772,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      },
+      {
+        "component": "ServiceTest10",
+        "log_score": 0.0,
+        "metric_score": 0.443,
+        "trace_score": 0.0,
+        "final_score": 0.1772,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      },
+      {
+        "component": "ServiceTest11",
+        "log_score": 0.0,
+        "metric_score": 0.443,
+        "trace_score": 0.0,
+        "final_score": 0.1772,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      },
+      {
+        "component": "ServiceTest2",
+        "log_score": 0.0,
+        "metric_score": 0.443,
+        "trace_score": 0.0,
+        "final_score": 0.1772,
+        "knowledge_score": NaN,
+        "knowledge_reason": NaN
+      }
+    ],
+    "supporting_evidence": [
+      {
+        "modality": "metrics",
+        "timestamp": "2021-03-09 20:30:00",
+        "component": "ServiceTest4",
+        "detail": "metric"
+      },
+      {
+        "modality": "metrics",
+        "timestamp": "2021-03-09 20:31:00",
+        "component": "ServiceTest4",
+        "detail": "metric"
+      },
+      {
+        "modality": "metrics",
+        "timestamp": "2021-03-09 20:32:00",
+        "component": "ServiceTest4",
+        "detail": "metric"
+      },
+      {
+        "modality": "metrics",
+        "timestamp": "2021-03-09 20:33:00",
+        "component": "ServiceTest4",
+        "detail": "metric"
+      },
+      {
+        "modality": "metrics",
+        "timestamp": "2021-03-09 20:34:00",
+        "component": "ServiceTest4",
+        "detail": "metric"
+      }
+    ],
+    "similar_cases": [
+      {
+        "case_id": "record-23",
+        "case_text": "apache01 network packet loss 2021-03-09 20:25:00",
+        "root_cause_component": "apache01",
+        "root_cause_reason": "network packet loss",
+        "similarity": 0.4225523263724867
+      },
+      {
+        "case_id": "record-98",
+        "case_text": "Tomcat02 network latency 2021-03-24 14:30:00",
+        "root_cause_component": "Tomcat02",
+        "root_cause_reason": "network latency",
+        "similarity": 0.3653957988146338
+      },
+      {
+        "case_id": "record-86",
+        "case_text": "apache01 high CPU usage 2021-03-10 08:30:00",
+        "root_cause_component": "apache01",
+        "root_cause_reason": "high CPU usage",
+        "similarity": 0.3606301715361495
+      }
+    ],
+    "diagnosis_summary": "The most likely root cause component is ServiceTest4. The detected reason is network packet loss. This conclusion is supported by 5 telemetry evidence items selected from the filtered incident window.",
+    "recommended_action": "Inspect ServiceTest4 network paths, DNS/service discovery, firewall rules, and upstream availability."
+  }
+]

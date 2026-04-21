@@ -1,0 +1,11 @@
+case_id,root_cause_component,root_cause_reason
+0001_task_6,Redis02,high memory usage
+0002_task_6,Tomcat01,high memory usage
+0004_task_6,Tomcat04,network latency
+0006_task_7,apache02,network packet loss
+0008_task_7,MG01,network latency
+0009_task_6,MG02,network packet loss
+0017_task_6,Tomcat01,network latency
+0018_task_6,MG02,network packet loss
+0023_task_7,apache01,network packet loss
+0024_task_6,apache01,network latency

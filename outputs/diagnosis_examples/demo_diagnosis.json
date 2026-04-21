@@ -1,0 +1,132 @@
+{
+  "case_id": "demo-case-001",
+  "prediction": {
+    "root_cause_component": "payment",
+    "root_cause_reason": "service latency or timeout fault",
+    "root_cause_occurrence_datetime": "2026-04-18 10:35:00"
+  },
+  "ranked_components": [
+    {
+      "component": "payment",
+      "log_score": 1.0,
+      "metric_score": 1.0,
+      "trace_score": 1.0,
+      "final_score": 1.0
+    },
+    {
+      "component": "gateway",
+      "log_score": 0.2105,
+      "metric_score": 0.3327,
+      "trace_score": 0.3333,
+      "final_score": 0.2901
+    },
+    {
+      "component": "frontend",
+      "log_score": 0.1579,
+      "metric_score": 0.1578,
+      "trace_score": 0.0,
+      "final_score": 0.1184
+    },
+    {
+      "component": "checkout",
+      "log_score": 0.0526,
+      "metric_score": 0.1118,
+      "trace_score": 0.0854,
+      "final_score": 0.0845
+    },
+    {
+      "component": "orders",
+      "log_score": 0.0526,
+      "metric_score": 0.0658,
+      "trace_score": 0.0,
+      "final_score": 0.0448
+    }
+  ],
+  "supporting_evidence": [
+    {
+      "modality": "logs",
+      "timestamp": "2026-04-18 10:10:00",
+      "component": "payment",
+      "detail": "dependency latency increased"
+    },
+    {
+      "modality": "logs",
+      "timestamp": "2026-04-18 10:15:00",
+      "component": "payment",
+      "detail": "payment service timeout while calling gateway"
+    },
+    {
+      "modality": "logs",
+      "timestamp": "2026-04-18 10:20:00",
+      "component": "payment",
+      "detail": "request failed after retry timeout"
+    },
+    {
+      "modality": "logs",
+      "timestamp": "2026-04-18 10:35:00",
+      "component": "payment",
+      "detail": "critical timeout error in payment processor"
+    },
+    {
+      "modality": "metrics",
+      "timestamp": "2026-04-18 10:15:00",
+      "component": "payment",
+      "detail": "latency_ms"
+    },
+    {
+      "modality": "metrics",
+      "timestamp": "2026-04-18 10:20:00",
+      "component": "payment",
+      "detail": "error_rate"
+    },
+    {
+      "modality": "metrics",
+      "timestamp": "2026-04-18 10:30:00",
+      "component": "payment",
+      "detail": "cpu_usage"
+    },
+    {
+      "modality": "traces",
+      "timestamp": "2026-04-18 10:15:00",
+      "component": "payment",
+      "detail": "timeout"
+    },
+    {
+      "modality": "traces",
+      "timestamp": "2026-04-18 10:20:00",
+      "component": "payment",
+      "detail": "failed"
+    },
+    {
+      "modality": "traces",
+      "timestamp": "2026-04-18 10:35:00",
+      "component": "payment",
+      "detail": "timeout"
+    }
+  ],
+  "similar_cases": [
+    {
+      "case_id": "hist-001",
+      "case_text": "payment timeout gateway latency checkout failed",
+      "root_cause_component": "payment",
+      "root_cause_reason": "service latency or timeout fault",
+      "similarity": 0.631579586349
+    },
+    {
+      "case_id": "hist-003",
+      "case_text": "frontend connection refused network unavailable",
+      "root_cause_component": "frontend",
+      "root_cause_reason": "network or service connectivity fault",
+      "similarity": 0.0566138517072298
+    },
+    {
+      "case_id": "hist-002",
+      "case_text": "cart memory oom container restarted",
+      "root_cause_component": "cart",
+      "root_cause_reason": "memory resource fault",
+      "similarity": 0.03774256780481987
+    }
+  ],
+  "diagnosis_summary": "The most likely root cause component is payment. The detected reason is service latency or timeout fault. This conclusion is supported by 10 telemetry evidence items selected from the filtered incident window.",
+  "recommended_action": "Inspect payment for slow dependencies, thread saturation, retry storms, and timeout settings."
+}

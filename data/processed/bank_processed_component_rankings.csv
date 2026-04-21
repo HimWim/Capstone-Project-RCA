@@ -1,0 +1,51 @@
+case_id,rank,component,final_score,log_score,metric_score,trace_score,knowledge_score,knowledge_reason
+0001_task_6,1,Redis02,0.1,0.0,0.0,0.0,0.1,high memory usage
+0001_task_6,2,IG01,,0.0,,0.0,,
+0001_task_6,3,IG02,,0.0,,0.0,,
+0001_task_6,4,MG01,,0.0,,0.0,,
+0001_task_6,5,MG02,,0.0,,0.0,,
+0002_task_6,1,Tomcat03,0.35,1.0,0.0,0.0,,
+0002_task_6,2,Tomcat01,0.0476,0.0,0.0,0.0,0.0476,high memory usage
+0002_task_6,3,ServiceTest1,0.0,0.0,0.0,0.0,,
+0002_task_6,4,ServiceTest10,0.0,0.0,0.0,0.0,,
+0002_task_6,5,ServiceTest11,0.0,0.0,0.0,0.0,,
+0004_task_6,1,dockerA2,0.1718,0.0,0.0,0.6873,,
+0004_task_6,2,dockerB2,0.1287,0.0,0.0,0.5149,,
+0004_task_6,3,Tomcat04,0.0417,0.0,0.0,0.0,0.0417,network latency
+0004_task_6,4,IG01,,0.0,,0.5463,,
+0004_task_6,5,IG02,,0.0,,0.4703,,
+0006_task_7,1,apache02,1.0,0.0,0.0,0.0,1.0,network packet loss
+0006_task_7,2,ServiceTest7,0.4,0.0,1.0,0.0,,
+0006_task_7,3,ServiceTest5,0.3754,0.0,0.9384,0.0,,
+0006_task_7,4,ServiceTest8,0.3698,0.0,0.9245,0.0,,
+0006_task_7,5,ServiceTest4,0.368,0.0,0.9199,0.0,,
+0008_task_7,1,MG01,1.0,0.0,0.0,0.0,1.0,network latency
+0008_task_7,2,ServiceTest10,0.4,0.0,1.0,0.0,,
+0008_task_7,3,ServiceTest9,0.3933,0.0,0.9833,0.0,,
+0008_task_7,4,ServiceTest2,0.3834,0.0,0.9584,0.0,,
+0008_task_7,5,ServiceTest8,0.3757,0.0,0.9393,0.0,,
+0009_task_6,1,MG02,0.5264,0.0,0.0,0.7724,0.3333,network packet loss
+0009_task_6,2,apache02,0.35,1.0,0.0,0.0,,
+0009_task_6,3,Tomcat04,0.25,0.0,0.0,1.0,,
+0009_task_6,4,Tomcat02,0.1899,0.0,0.0,0.7594,,
+0009_task_6,5,dockerA2,0.1717,0.0,0.0,0.6868,,
+0017_task_6,1,Tomcat01,0.0476,0.0,0.0,0.0,0.0476,network latency
+0017_task_6,2,IG01,,0.0,,0.0,,
+0017_task_6,3,IG02,,0.0,,0.0,,
+0017_task_6,4,MG01,,0.0,,0.0,,
+0017_task_6,5,MG02,,0.0,,0.0,,
+0018_task_6,1,ServiceTest4,0.4,0.0,1.0,0.0,,
+0018_task_6,2,apache02,0.35,1.0,0.0,0.0,,
+0018_task_6,3,ServiceTest6,0.3482,0.0,0.8706,0.0,,
+0018_task_6,4,ServiceTest5,0.3163,0.0,0.7908,0.0,,
+0018_task_6,5,ServiceTest2,0.3074,0.0,0.7684,0.0,,
+0023_task_7,1,apache01,1.0233,0.0,0.0,0.0,0.0233,network latency
+0023_task_7,2,Tomcat03,0.0227,0.0,0.0,0.0,0.0227,high CPU usage
+0023_task_7,3,ServiceTest1,0.0,0.0,0.0,0.0,,
+0023_task_7,4,ServiceTest10,0.0,0.0,0.0,0.0,,
+0023_task_7,5,ServiceTest11,0.0,0.0,0.0,0.0,,
+0024_task_6,1,ServiceTest4,0.4,0.0,1.0,0.0,,
+0024_task_6,2,ServiceTest1,0.1772,0.0,0.443,0.0,,
+0024_task_6,3,ServiceTest10,0.1772,0.0,0.443,0.0,,
+0024_task_6,4,ServiceTest11,0.1772,0.0,0.443,0.0,,
+0024_task_6,5,ServiceTest2,0.1772,0.0,0.443,0.0,,
