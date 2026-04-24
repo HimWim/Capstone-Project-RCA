@@ -1,12 +1,11 @@
 ## MultiModal LogGraph-HDFS
 
-Research-grade, production-quality **multimodal anomaly detection** for the preprocessed HDFS dataset, designed to **outperform LogGraph-style baselines** by fusing:
+This is **Multimodal anomaly detection** for the preprocessed HDFS dataset, designed to **outperform LogGraph-style baselines** by fusing:
 
 - **Event count features** (E1–E29 occurrence vector)
 - **Event sequence traces** (tokenized `[E5,E22,...]`)
 - **Time interval statistics** (mean/std/max/nonzero count)
 - **Latency features** (raw + `log1p`)
-- **Optional graph branch** from event transitions (enabled only if PyTorch Geometric is installed)
 
 This project trains a single model to predict:
 
@@ -178,5 +177,5 @@ Tune `config.yaml` to push performance beyond LogGraph-style baselines.
 
 If you use the HDFS_v1 dataset from LogHub, cite:
 
-- Wei Xu, Ling Huang, Armando Fox, David Patterson, Michael Jordan. *Detecting Large-Scale System Problems by Mining Console Logs*, SOSP 2009. (`https://people.eecs.berkeley.edu/~jordan/papers/xu-etal-sosp09.pdf`)
-- Jieming Zhu, Shilin He, Pinjia He, Jinyang Liu, Michael R. Lyu. *Loghub: A Large Collection of System Log Datasets for AI-driven Log Analytics*, ISSRE 2023. (`https://arxiv.org/abs/2008.06448`)
+- Wei Xu, Ling Huang, Armando Fox, David Patterson, Michael Jordan. _Detecting Large-Scale System Problems by Mining Console Logs_, SOSP 2009. (`https://people.eecs.berkeley.edu/~jordan/papers/xu-etal-sosp09.pdf`)
+- Jieming Zhu, Shilin He, Pinjia He, Jinyang Liu, Michael R. Lyu. _Loghub: A Large Collection of System Log Datasets for AI-driven Log Analytics_, ISSRE 2023. (`https://arxiv.org/abs/2008.06448`)
