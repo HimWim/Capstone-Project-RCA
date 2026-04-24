@@ -58,7 +58,7 @@ def build_transition_graph_from_sequence(
 
 class GraphEncoder(nn.Module):
     """
-    Optional graph encoder using PyTorch Geometric if installed.
+    graph encoder using PyTorch Geometric.
     If PyG isn't available, this module raises at init (caller should disable gracefully).
     """
 
