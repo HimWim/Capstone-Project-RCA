@@ -1,0 +1,3 @@
+2026-04-24 11:58:17,705 | INFO | Mode: infer
+2026-04-24 11:58:22,967 | INFO | Inference saved to: C:\Users\USER\Desktop\RCA\HDFS\outputs\predictions\infer_blk_-4560669296456646716.json
+2026-04-24 11:58:22,968 | INFO | Prediction: {'BlockId': 'blk_-4560669296456646716', 'pred': 1, 'prob_normal': 1.3319969855828812e-13, 'prob_anomaly': 1.0}

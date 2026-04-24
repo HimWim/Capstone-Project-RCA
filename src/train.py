@@ -6,6 +6,7 @@ from pathlib import Path
 from typing import Any, Dict, Optional, Tuple
 
 import numpy as np
+import pandas as pd
 import torch
 import torch.nn as nn
 from sklearn.model_selection import train_test_split
@@ -21,25 +22,44 @@ from .preprocess import load_cache, maybe_build_cache
 from .utils import ArtifactPaths, get_device, now_str, save_json, set_global_seed
 from .evaluate import evaluate_model
 
+def build_splits(df: pd.DataFrame, cfg: Dict[str, Any]) -> Dict[str, np.ndarray]:
+    """
+    Splits the dataset based on unique log patterns to prevent identical sequences
+    from appearing in both train and test splits (data leakage).
+    """
+    # Group by unique features to get unique patterns and their labels
+    # If a pattern is ever anomalous, we consider the pattern anomalous for stratification
+    unique_df = df.groupby("Features")["y"].max().reset_index()
 
-def build_splits(y: np.ndarray, cfg: Dict[str, Any]) -> Dict[str, np.ndarray]:
     test_size = float(cfg["split"]["test_size"])
     val_size = float(cfg["split"]["val_size"])
     seed = int(cfg["project"]["seed"])
-    stratify = y if bool(cfg["split"].get("stratify", True)) else None
 
-    idx = np.arange(len(y))
-    train_val_idx, test_idx = train_test_split(idx, test_size=test_size, random_state=seed, stratify=stratify)
-
-    y_train_val = y[train_val_idx]
-    stratify_tv = y_train_val if stratify is not None else None
-    # val_size is fraction of train_val
-    train_idx, val_idx = train_test_split(
-        train_val_idx, test_size=val_size, random_state=seed, stratify=stratify_tv
+    # Split unique patterns into (train+val) and test, stratifying by label
+    train_val_patterns, test_patterns = train_test_split(
+        unique_df["Features"],
+        test_size=test_size,
+        random_state=seed,
+        stratify=unique_df["y"]
     )
 
-    return {"train": np.asarray(train_idx), "val": np.asarray(val_idx), "test": np.asarray(test_idx)}
+    # Calculate validation size relative to the train_val set
+    relative_val_size = val_size / (1.0 - test_size) if test_size < 1.0 else val_size
+    train_val_labels = unique_df.set_index("Features").loc[train_val_patterns, "y"]
 
+    train_patterns, val_patterns = train_test_split(
+        train_val_patterns,
+        test_size=relative_val_size,
+        random_state=seed,
+        stratify=train_val_labels
+    )
+
+    # Map the split patterns back to the original dataframe indices
+    train_idx = df.index[df["Features"].isin(train_patterns)].to_numpy()
+    val_idx   = df.index[df["Features"].isin(val_patterns)].to_numpy()
+    test_idx  = df.index[df["Features"].isin(test_patterns)].to_numpy()
+
+    return {"train": train_idx, "val": val_idx, "test": test_idx}
 
 def _make_loader(
     split: SplitData,
@@ -92,7 +112,7 @@ def train(cfg: Dict[str, Any], *, base_dir: Path, artifacts: ArtifactPaths, logg
 
     raw = load_raw_tables(base_dir, cfg)
     df = merge_by_block_id(raw, cfg)
-    splits = build_splits(df["y"].to_numpy(dtype=np.int64), cfg)
+    splits = build_splits(df, cfg)
 
     # Build cache + scalers (fit on train only).
     maybe_build_cache(

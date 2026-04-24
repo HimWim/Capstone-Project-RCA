@@ -1,6 +1,6 @@
 {
   "BlockId": "blk_-1608999687919862906",
   "pred": 0,
-  "prob_anomaly": 1.2504891566678111e-09,
-  "prob_normal": 1.0
+  "prob_anomaly": 2.3661350496695377e-06,
+  "prob_normal": 0.999997615814209
 }

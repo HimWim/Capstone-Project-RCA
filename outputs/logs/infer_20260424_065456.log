@@ -1,0 +1,3 @@
+2026-04-24 06:54:56,873 | INFO | Mode: infer
+2026-04-24 06:55:01,601 | INFO | Inference saved to: /home/khimanshu_iitp/HDFS/outputs/predictions/infer_blk_-1608999687919862906.json
+2026-04-24 06:55:01,601 | INFO | Prediction: {'BlockId': 'blk_-1608999687919862906', 'pred': 0, 'prob_normal': 0.999997615814209, 'prob_anomaly': 2.3661350496695377e-06}

@@ -19,8 +19,39 @@ data:
   max_len: 256
   min_seq_len: 1
   pad_token_id: 0
-  vocab_size: 30  # E1..E29, plus 0 as PAD
-  count_feature_cols: [E1,E2,E3,E4,E5,E6,E7,E8,E9,E10,E11,E12,E13,E14,E15,E16,E17,E18,E19,E20,E21,E22,E23,E24,E25,E26,E27,E28,E29]
+  vocab_size: 30 # E1..E29, plus 0 as PAD
+  count_feature_cols:
+    [
+      E1,
+      E2,
+      E3,
+      E4,
+      E5,
+      E6,
+      E7,
+      E8,
+      E9,
+      E10,
+      E11,
+      E12,
+      E13,
+      E14,
+      E15,
+      E16,
+      E17,
+      E18,
+      E19,
+      E20,
+      E21,
+      E22,
+      E23,
+      E24,
+      E25,
+      E26,
+      E27,
+      E28,
+      E29,
+    ]
 
   # Cached processed dataset (reproducible across runs)
   cache_npz: outputs/processed/cache_mm_hdfs.npz
@@ -28,23 +59,23 @@ data:
 
 split:
   test_size: 0.2
-  val_size: 0.1   # fraction of remaining train after test split
+  val_size: 0.1 # fraction of remaining train after test split
   stratify: true
 
 features:
   use_sequence: true
   use_counts: true
   use_time_latency: true
-  use_graph: false   # auto-disabled if torch_geometric not installed
+  use_graph: false # auto-disabled if torch_geometric not installed
 
 model:
   hidden_dim: 128
   dropout: 0.2
-  seq_encoder: transformer  # transformer | bilstm
+  seq_encoder: transformer # transformer | bilstm
   num_layers: 2
   num_heads: 4
   ff_mult: 4
-  pooling: attention  # mean | last | attention
+  pooling: attention # mean | last | attention
 
   count_mlp_layers: [128, 128]
   time_mlp_layers: [64, 64]
@@ -53,11 +84,11 @@ model:
 
 train:
   batch_size: 64
-  epochs: 30
+  epochs: 1
   lr: 1.0e-3
   weight_decay: 1.0e-4
   grad_clip_norm: 1.0
-  class_weight: balanced   # balanced | none
+  class_weight: balanced # balanced | none
   num_workers: 0
   pin_memory: true
   amp: true
@@ -70,13 +101,13 @@ train:
     min_delta: 1.0e-4
 
   scheduler:
-    name: plateau   # plateau | cosine | none
+    name: plateau # plateau | cosine | none
     factor: 0.5
     patience: 2
     min_lr: 1.0e-6
 
 eval:
-  threshold: null  # if set, use threshold on anomaly prob; else argmax
+  threshold: null # if set, use threshold on anomaly prob; else argmax
 
 noise_test:
   enabled: true
@@ -85,5 +116,5 @@ noise_test:
   random_log_loss: true
   log_duplication: true
   sequence_disorder: true
-  disorder_window: 0.25  # fraction of sequence length to shuffle (contiguous window)
+  disorder_window: 0.25 # fraction of sequence length to shuffle (contiguous window)
 

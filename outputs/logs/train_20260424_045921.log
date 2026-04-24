@@ -1,0 +1,8 @@
+2026-04-24 04:59:21,498 | INFO | Mode: train
+2026-04-24 04:59:21,501 | INFO | Device: cpu
+2026-04-24 05:00:31,426 | INFO | Using class weights: [0.5169339450529074, 15.26324620275521]
+2026-04-24 05:00:45,380 | INFO | Train size: 345682 | Val size: 71650 | Test size: 157729
+2026-04-24 05:00:45,380 | INFO | Graph branch enabled: False
+2026-04-24 06:40:44,937 | INFO | Epoch 01 | train_loss=0.0206 | val_f1=0.9841 | val_auc=0.9999
+2026-04-24 06:40:45,504 | INFO | Best checkpoint: /home/khimanshu_iitp/HDFS/outputs/checkpoints/best_20260424_050045.pt (val_f1=0.9841)
+2026-04-24 06:40:45,762 | INFO | Training done. Best checkpoint saved to: /home/khimanshu_iitp/HDFS/outputs/checkpoints/best_20260424_050045.pt

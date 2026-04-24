@@ -1,3 +1,0 @@
-2026-04-19 15:26:08,618 | INFO | Mode: eval
-2026-04-19 15:38:48,904 | INFO | Test metrics saved under: /home/khimanshu_iitp/HDFS/outputs/metrics
-2026-04-19 15:38:48,905 | INFO | Test summary: {'accuracy': 0.9992522584403503, 'precision': 0.9762042948345908, 'recall': 0.998812351543943, 'f1': 0.9873789257411212, 'roc_auc': 0.9999862560633686, 'avg_precision': 0.9995109076720305, 'confusion_matrix': [[111563, 82], [4, 3364]], 'modality_ablation': {'sequence': {'f1': 0.0, 'delta': 0.9873789257411212}, 'counts': {'f1': 0.0, 'delta': 0.9873789257411212}, 'time': {'f1': 0.9873789257411212, 'delta': 0.0}}}
